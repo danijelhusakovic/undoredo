@@ -37,6 +37,7 @@
             this.colorDialog5 = new System.Windows.Forms.ColorDialog();
             this.colorDialog6 = new System.Windows.Forms.ColorDialog();
             this.colorDialog7 = new System.Windows.Forms.ColorDialog();
+            this.btnColorPicker = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // btnUndo
@@ -59,11 +60,22 @@
             this.btnRedo.UseVisualStyleBackColor = true;
             this.btnRedo.Click += new System.EventHandler(this.btnRedo_Click);
             // 
+            // btnColorPicker
+            // 
+            this.btnColorPicker.Location = new System.Drawing.Point(653, 100);
+            this.btnColorPicker.Name = "btnColorPicker";
+            this.btnColorPicker.Size = new System.Drawing.Size(75, 23);
+            this.btnColorPicker.TabIndex = 2;
+            this.btnColorPicker.Text = "Pick Color";
+            this.btnColorPicker.UseVisualStyleBackColor = true;
+            this.btnColorPicker.Click += new System.EventHandler(this.btnColorPicker_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(734, 511);
+            this.Controls.Add(this.btnColorPicker);
             this.Controls.Add(this.btnRedo);
             this.Controls.Add(this.btnUndo);
             this.Name = "Form1";
@@ -84,6 +96,7 @@
         private System.Windows.Forms.ColorDialog colorDialog5;
         private System.Windows.Forms.ColorDialog colorDialog6;
         private System.Windows.Forms.ColorDialog colorDialog7;
+        private System.Windows.Forms.Button btnColorPicker;
     }
 }
 

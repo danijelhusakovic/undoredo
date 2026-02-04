@@ -78,5 +78,15 @@ namespace Undo_Redo
             redoCommand.Execute();
             undoStack.Push(redoCommand);
         }
+
+        private void btnColorPicker_Click(object sender, EventArgs e)
+        {
+            ColorDialog colorDialog = new ColorDialog();
+            DialogResult dialogResult = colorDialog.ShowDialog();
+            if(dialogResult == DialogResult.OK)
+            {
+                color = colorDialog.Color;
+            }
+        }
     }
 }
