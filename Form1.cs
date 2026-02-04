@@ -11,8 +11,13 @@ namespace Undo_Redo
 {
     public partial class Form1 : Form
     {
+        Color color;
+        Stack<ICommand> undoStack = new Stack<ICommand>();
+        Stack<ICommand> redoStack = new Stack<ICommand>();
+
         public Form1()
         {
+            color = Color.Blue;
             InitializeComponent();
         }
 
@@ -32,6 +37,7 @@ namespace Undo_Redo
                 button.Size = new Size(50, 50);
                 button.Click += HendlajKlik;
                 button.Name = i.ToString(); ;
+                button.BackColor = Color.White;
 
                 x += 50;
                 this.Controls.Add(button);
@@ -41,7 +47,36 @@ namespace Undo_Redo
         public void HendlajKlik(object sender, EventArgs e)
         {
             Button button = sender as Button;
-            MessageBox.Show("Kliknuo si " + button.Name + ". button.");
+            ColorCommand colorCommand = new ColorCommand(button, color);
+            colorCommand.Execute();
+            undoStack.Push(colorCommand);
+            redoStack.Clear();
+        }
+
+        private void btnUndo_Click(object sender, EventArgs e)
+        {
+            ICommand command = null;
+            if (undoStack.Count > 0)
+            { 
+                command = undoStack.Pop();
+            }
+
+            if(command != null)
+            {
+                command.Undo();
+                redoStack.Push(command);
+            }
+        }
+
+        private void btnRedo_Click(object sender, EventArgs e)
+        {
+            if (redoStack.Count <= 0) return;
+
+            ICommand redoCommand = redoStack.Pop();
+            if (redoCommand == null) return;
+
+            redoCommand.Execute();
+            undoStack.Push(redoCommand);
         }
     }
 }
